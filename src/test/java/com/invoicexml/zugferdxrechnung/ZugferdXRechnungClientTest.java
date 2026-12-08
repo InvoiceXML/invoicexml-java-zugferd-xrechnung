@@ -13,6 +13,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.invoicexml.zugferdxrechnung.email.EmailMessage;
 import com.invoicexml.zugferdxrechnung.email.EmailSendResult;
 import com.invoicexml.zugferdxrechnung.extract.ExtractMetaResponse;
+import com.invoicexml.zugferdxrechnung.model.CiiSchema;
 import com.invoicexml.zugferdxrechnung.model.CreateInvoiceRequest;
 import com.invoicexml.zugferdxrechnung.model.InvoiceDocument;
 import com.invoicexml.zugferdxrechnung.model.InvoiceOptions;
@@ -184,6 +185,18 @@ class ZugferdXRechnungClientTest {
 
         JsonNode options = json.readTree(stub.last().body()).get("options");
         assertEquals("DE", options.get("language").asText());
+        assertEquals(1, options.size(), "unset options must be omitted");
+    }
+
+    @Test
+    void createCiiSendsSchema() throws Exception {
+        stub.respond(200, "application/xml", XML.getBytes(StandardCharsets.UTF_8));
+
+        client().createCii(Fixtures.invoice(), new InvoiceOptions().setSchema(CiiSchema.ZUGFERD));
+
+        assertEquals("/v1/create/cii", stub.last().uri().getPath());
+        JsonNode options = json.readTree(stub.last().body()).get("options");
+        assertEquals("zugferd", options.get("schema").asText());
         assertEquals(1, options.size(), "unset options must be omitted");
     }
 

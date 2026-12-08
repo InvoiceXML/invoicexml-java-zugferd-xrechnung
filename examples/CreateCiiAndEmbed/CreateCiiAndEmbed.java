@@ -8,6 +8,7 @@ import com.invoicexml.zugferdxrechnung.InvoiceXmlApiException;
 import com.invoicexml.zugferdxrechnung.ZugferdXRechnungClient;
 import com.invoicexml.zugferdxrechnung.model.BuyerParty;
 import com.invoicexml.zugferdxrechnung.model.BuyerPostalAddress;
+import com.invoicexml.zugferdxrechnung.model.CiiSchema;
 import com.invoicexml.zugferdxrechnung.model.InvoiceDocument;
 import com.invoicexml.zugferdxrechnung.model.InvoiceLine;
 import com.invoicexml.zugferdxrechnung.model.InvoiceOptions;
@@ -66,8 +67,11 @@ public class CreateCiiAndEmbed {
                                 .setRate(new BigDecimal("19"))));
 
         try {
-            // 1. Build the CII XML from the invoice data. The language words the default texts, such as the payment terms.
-            String cii = client.createCii(invoice, new InvoiceOptions().setLanguage(PdfLanguage.DE));
+            // 1. Build the CII XML from the invoice data. The schema validates it against the ZUGFeRD profile schema, and the
+            //    language words the default texts, such as the payment terms.
+            String cii = client.createCii(invoice, new InvoiceOptions()
+                    .setSchema(CiiSchema.ZUGFERD)
+                    .setLanguage(PdfLanguage.DE));
 
             // 2. Embed the XML into your PDF. The result is a ZUGFeRD PDF/A-3.
             byte[] zugferd = client.embedZugferd(pdf, FileUpload.ofXml(cii));

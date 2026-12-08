@@ -206,8 +206,8 @@ public final class ZugferdXRechnungClient {
     }
 
     /**
-     * Creates a plain CII invoice XML with options, such as the language of the
-     * default texts. The PDF rendering options do not apply.
+     * Creates a plain CII invoice XML with options, such as the schema or the
+     * language of the default texts. The PDF rendering options do not apply.
      *
      * @param invoice the invoice
      * @param options the options, or {@code null} for the defaults

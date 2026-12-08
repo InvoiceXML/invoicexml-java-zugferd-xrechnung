@@ -18,6 +18,7 @@ import com.invoicexml.zugferdxrechnung.email.EmailMessage;
 import com.invoicexml.zugferdxrechnung.email.EmailSendResult;
 import com.invoicexml.zugferdxrechnung.model.BuyerParty;
 import com.invoicexml.zugferdxrechnung.model.BuyerPostalAddress;
+import com.invoicexml.zugferdxrechnung.model.CiiSchema;
 import com.invoicexml.zugferdxrechnung.model.InvoiceDocument;
 import com.invoicexml.zugferdxrechnung.model.InvoiceLine;
 import com.invoicexml.zugferdxrechnung.model.InvoiceOptions;
@@ -83,8 +84,11 @@ public class EmailEmbeddedZugferd {
                 .setMessage("Anbei erhalten Sie Ihre Rechnung.");
 
         try {
-            // 1. Build the CII XML from the invoice data. The language words the default texts, such as the payment terms.
-            String cii = client.createCii(invoice, new InvoiceOptions().setLanguage(PdfLanguage.DE));
+            // 1. Build the CII XML from the invoice data. The schema validates it against the ZUGFeRD profile schema, and the
+            //    language words the default texts, such as the payment terms.
+            String cii = client.createCii(invoice, new InvoiceOptions()
+                    .setSchema(CiiSchema.ZUGFERD)
+                    .setLanguage(PdfLanguage.DE));
 
             // 2. Embed the XML into your PDF and email the ZUGFeRD invoice. Both are validated before anything is sent.
             EmailSendResult sent = client.emailEmbeddedZugferd(pdf, FileUpload.ofXml(cii), email);

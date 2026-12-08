@@ -111,9 +111,11 @@ byte[] pdf = client.createZugferd(invoice, new InvoiceOptions()
 To keep your own invoice PDF, create the CII XML from the same invoice object and embed it into your PDF. The XML carries the EN 16931 profile, so `embedZugferd` accepts it as it is ([create CII reference](https://www.invoicexml.com/docs/api/create/cii)):
 
 ```java
-String xml = client.createCii(invoice, new InvoiceOptions().setLanguage(PdfLanguage.DE));
+String xml = client.createCii(invoice, new InvoiceOptions().setSchema(CiiSchema.ZUGFERD).setLanguage(PdfLanguage.DE));
 byte[] pdf = client.embedZugferd(FileUpload.of(Path.of("my-invoice.pdf")), FileUpload.ofXml(xml));
 ```
+
+`setSchema` sets the schema the XML is validated against, generic UN/CEFACT CII D16B when omitted.
 
 ## Create a UBL invoice
 
