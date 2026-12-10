@@ -929,6 +929,10 @@ class ZugferdXRechnungClientTest {
         assertEquals("0088", invoice.getSeller().getIdentifiers().get(0).getSchemeId());
         assertEquals("EM", invoice.getSeller().getElectronicAddress().getSchemeId());
         assertEquals("58", invoice.getPaymentDetails().getPaymentMeansCode());
+        assertEquals(2, invoice.getPaymentDetails().getPaymentAccounts().size());
+        assertEquals("DE89370400440532013000", invoice.getPaymentDetails().getPaymentAccounts().get(0).getPaymentAccountIdentifier());
+        assertEquals("COBADEFFXXX", invoice.getPaymentDetails().getPaymentAccounts().get(0).getBic());
+        assertEquals("DE02120300000000202051", invoice.getPaymentDetails().getPaymentAccounts().get(1).getPaymentAccountIdentifier());
         assertEquals(0, new BigDecimal("2975.00").compareTo(invoice.getTotals().getGrandTotalAmount()));
         assertEquals("S", invoice.getVatBreakdowns().get(0).getCategoryCode());
         assertArrayEquals("hello".getBytes(StandardCharsets.US_ASCII),

@@ -6,6 +6,7 @@ import com.invoicexml.zugferdxrechnung.model.InvoiceDocument;
 import com.invoicexml.zugferdxrechnung.model.InvoiceLine;
 import com.invoicexml.zugferdxrechnung.model.ItemInformation;
 import com.invoicexml.zugferdxrechnung.model.LineVatInformation;
+import com.invoicexml.zugferdxrechnung.model.PaymentAccount;
 import com.invoicexml.zugferdxrechnung.model.PaymentDetails;
 import com.invoicexml.zugferdxrechnung.model.PriceDetails;
 import com.invoicexml.zugferdxrechnung.model.SellerParty;
@@ -36,7 +37,7 @@ final class Fixtures {
                         .setName("Beispiel Handel AG")
                         .setPostalAddress(new BuyerPostalAddress()
                                 .setLine1("Marienplatz 8").setCity("Muenchen").setPostCode("80331").setCountry("DE")))
-                .setPaymentDetails(new PaymentDetails().setPaymentAccountIdentifier("DE89370400440532013000"))
+                .setPaymentDetails(new PaymentDetails().addPaymentAccount(new PaymentAccount().setPaymentAccountIdentifier("DE89370400440532013000")))
                 .addLine(new InvoiceLine()
                         .setQuantity(new BigDecimal("10"))
                         .setItem(new ItemInformation().setName("Softwareentwicklung"))

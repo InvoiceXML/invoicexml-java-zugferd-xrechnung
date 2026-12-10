@@ -15,20 +15,20 @@ Maven:
 <dependency>
     <groupId>com.invoicexml</groupId>
     <artifactId>invoicexml-zugferd-xrechnung</artifactId>
-    <version>0.5.0</version>
+    <version>0.7.0</version>
 </dependency>
 ```
 
 Gradle (Kotlin DSL):
 
 ```kotlin
-implementation("com.invoicexml:invoicexml-zugferd-xrechnung:0.5.0")
+implementation("com.invoicexml:invoicexml-zugferd-xrechnung:0.7.0")
 ```
 
 Gradle (Groovy DSL):
 
 ```groovy
-implementation 'com.invoicexml:invoicexml-zugferd-xrechnung:0.5.0'
+implementation 'com.invoicexml:invoicexml-zugferd-xrechnung:0.7.0'
 ```
 
 ## Get an API key
@@ -46,7 +46,7 @@ var invoice = new InvoiceDocument()
         .setPostalAddress(new SellerPostalAddress().setLine1("Hauptstrasse 12").setCity("Berlin").setPostCode("10115").setCountry("DE")))
     .setBuyer(new BuyerParty().setName("Beispiel Handel AG")
         .setPostalAddress(new BuyerPostalAddress().setLine1("Marienplatz 8").setCity("Muenchen").setPostCode("80331").setCountry("DE")))
-    .setPaymentDetails(new PaymentDetails().setPaymentAccountIdentifier("DE89370400440532013000"))
+    .setPaymentDetails(new PaymentDetails().addPaymentAccount(new PaymentAccount().setPaymentAccountIdentifier("DE89370400440532013000")))
     .addLine(new InvoiceLine().setQuantity(new BigDecimal("10")).setItem(new ItemInformation().setName("Softwareentwicklung"))
         .setPriceDetails(new PriceDetails().setNetPrice(new BigDecimal("250.00"))).setVatInformation(new LineVatInformation().setRate(new BigDecimal("19"))));
 

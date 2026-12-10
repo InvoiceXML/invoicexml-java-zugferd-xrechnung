@@ -2,6 +2,7 @@ package com.invoicexml.zugferdxrechnung;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -9,6 +10,8 @@ import com.invoicexml.zugferdxrechnung.email.EmailMessage;
 import com.invoicexml.zugferdxrechnung.model.InvoiceDocument;
 import com.invoicexml.zugferdxrechnung.model.InvoiceNote;
 import com.invoicexml.zugferdxrechnung.model.InvoiceOptions;
+import com.invoicexml.zugferdxrechnung.model.PaymentAccount;
+import com.invoicexml.zugferdxrechnung.model.PaymentDetails;
 import com.invoicexml.zugferdxrechnung.model.SellerIdentifier;
 import com.invoicexml.zugferdxrechnung.model.UblProfile;
 import com.invoicexml.zugferdxrechnung.model.XRechnungSyntax;
@@ -64,6 +67,58 @@ class ModelTest {
                 Arrays.stream(UblProfile.values()).map(UblProfile::getValue).collect(Collectors.toList()));
         assertEquals(UblProfile.XRECHNUNG, UblProfile.fromValue("XRechnung"));
         assertThrows(IllegalArgumentException.class, () -> UblProfile.fromValue("pint-sg"));
+    }
+
+    @Test
+    void paymentAccountsAreSentAsAList() throws Exception {
+        PaymentDetails details = new PaymentDetails()
+                .addPaymentAccount(new PaymentAccount().setPaymentAccountIdentifier("DE89370400440532013000").setBic("COBADEFFXXX"))
+                .addPaymentAccount(new PaymentAccount().setPaymentAccountIdentifier("DE02120300000000202051"));
+
+        assertEquals("{\"paymentAccounts\":[{\"paymentAccountIdentifier\":\"DE89370400440532013000\",\"bic\":\"COBADEFFXXX\"},"
+                + "{\"paymentAccountIdentifier\":\"DE02120300000000202051\"}]}", mapper.writeValueAsString(details));
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    void legacyAccountSettersCreateTheFirstEntry() throws Exception {
+        PaymentDetails details = new PaymentDetails()
+                .setPaymentAccountIdentifier("DE89370400440532013000").setPaymentAccountName("Muster Lieferant GmbH").setBic("COBADEFFXXX");
+
+        assertEquals(List.of(new PaymentAccount().setPaymentAccountIdentifier("DE89370400440532013000").setPaymentAccountName("Muster Lieferant GmbH").setBic("COBADEFFXXX")),
+                details.getPaymentAccounts());
+        assertEquals("DE89370400440532013000", details.getPaymentAccountIdentifier());
+        assertEquals("Muster Lieferant GmbH", details.getPaymentAccountName());
+        assertEquals("COBADEFFXXX", details.getBic());
+        assertEquals("{\"paymentAccounts\":[{\"paymentAccountIdentifier\":\"DE89370400440532013000\",\"paymentAccountName\":\"Muster Lieferant GmbH\",\"bic\":\"COBADEFFXXX\"}]}",
+                mapper.writeValueAsString(details));
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    void legacyAccountSettersUpdateTheExistingFirstEntry() {
+        PaymentDetails details = new PaymentDetails()
+                .addPaymentAccount(new PaymentAccount().setPaymentAccountIdentifier("DE89370400440532013000"))
+                .addPaymentAccount(new PaymentAccount().setPaymentAccountIdentifier("DE02120300000000202051"))
+                .setBic("COBADEFFXXX");
+
+        assertEquals(2, details.getPaymentAccounts().size());
+        assertEquals("COBADEFFXXX", details.getPaymentAccounts().get(0).getBic());
+        assertNull(details.getPaymentAccounts().get(1).getBic());
+        assertEquals("DE89370400440532013000", details.getPaymentAccountIdentifier());
+        assertEquals("COBADEFFXXX", details.getBic());
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    void legacyAccountGettersReadNullAndNullSettersCreateNoEntry() {
+        PaymentDetails details = new PaymentDetails().setPaymentAccountIdentifier(null).setBic(null);
+
+        assertNull(details.getPaymentAccounts());
+        assertNull(details.getPaymentAccountIdentifier());
+        assertNull(details.getPaymentAccountName());
+        assertNull(details.getBic());
+        assertNull(details.setPaymentAccounts(List.of()).getBic());
     }
 
     @Test
