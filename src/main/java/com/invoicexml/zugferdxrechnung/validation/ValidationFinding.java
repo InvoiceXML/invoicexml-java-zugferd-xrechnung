@@ -28,6 +28,12 @@ public final class ValidationFinding {
     public static final String LAYER_EN16931 = "en16931";
     /** Layer slug for national CIUS findings, such as the XRechnung BR-DE rules. */
     public static final String LAYER_CIUS = "cius";
+    /**
+     * Layer slug for PDF/A-3 findings about the PDF file of a hybrid invoice. Their
+     * rule identifiers look like {@code PDFA-6.3.2-1}, and the message is the text of
+     * the PDF/A-3 rule in English.
+     */
+    public static final String LAYER_PDFA = "pdfa";
 
     @JsonProperty("rule")
     private String rule;
@@ -66,7 +72,7 @@ public final class ValidationFinding {
 
     /**
      * Returns the layer that produced the finding: {@value #LAYER_XSD},
-     * {@value #LAYER_EN16931} or {@value #LAYER_CIUS}.
+     * {@value #LAYER_EN16931}, {@value #LAYER_CIUS} or {@value #LAYER_PDFA}.
      *
      * @return the layer slug, or {@code null} for request model errors
      */

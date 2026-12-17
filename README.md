@@ -184,6 +184,8 @@ if (!result.isValid()) {
 
 The result also carries the detected profile, the schema and Schematron verdicts, and a field report with one row per invoice field.
 
+For a ZUGFeRD PDF, the file itself is checked against PDF/A-3 as well, the file format ZUGFeRD builds on. `result.getData().getPdfaValid()` tells the result: `true`, `false`, or `null` when the file was not checked. A file that is not a valid PDF/A-3 makes the invoice invalid, and each broken PDF/A-3 rule is a finding with the layer `pdfa` (`ValidationFinding.LAYER_PDFA`).
+
 ## Validation reports
 
 `validateZugferdReport` and `validateXRechnungReport` run the same validation and return a printable PDF report with the verdict. A failed verdict is a normal result, not an exception:

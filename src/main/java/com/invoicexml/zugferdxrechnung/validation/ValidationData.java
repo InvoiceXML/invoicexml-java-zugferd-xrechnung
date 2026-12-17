@@ -15,6 +15,9 @@ public final class ValidationData {
     @JsonProperty("hasEmbeddedXml")
     private Boolean hasEmbeddedXml;
 
+    @JsonProperty("pdfaValid")
+    private Boolean pdfaValid;
+
     @JsonProperty("schemaValid")
     private Boolean schemaValid;
 
@@ -42,6 +45,19 @@ public final class ValidationData {
      */
     public Boolean getHasEmbeddedXml() {
         return hasEmbeddedXml;
+    }
+
+    /**
+     * Returns whether the uploaded PDF file itself is a valid PDF/A-3, the file
+     * format a hybrid invoice builds on. Only set when validating a hybrid PDF
+     * (ZUGFeRD). When {@code false}, the invoice is not valid and the errors hold
+     * one finding per broken PDF/A-3 rule, with the layer
+     * {@link ValidationFinding#LAYER_PDFA}.
+     *
+     * @return the flag, or {@code null} when the file was not checked and for XML uploads
+     */
+    public Boolean getPdfaValid() {
+        return pdfaValid;
     }
 
     /**

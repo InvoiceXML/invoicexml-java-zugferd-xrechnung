@@ -294,6 +294,7 @@ class ZugferdXRechnungClientTest {
         assertTrue(result.isValid());
         assertEquals("en16931", result.getData().getProfile());
         assertTrue(result.getData().getHasEmbeddedXml());
+        assertNull(result.getData().getPdfaValid());
         assertTrue(result.getErrors().isEmpty());
         assertEquals("invoiceNumber", result.getReport().get(0).getPath());
         assertTrue(result.getReport().get(0).isValid());
@@ -309,6 +310,20 @@ class ZugferdXRechnungClientTest {
         assertTrue(body.contains("%PDF-1.7 stub"));
         String boundary = contentType.substring(contentType.indexOf('=') + 1);
         assertTrue(body.endsWith("--" + boundary + "--\r\n"));
+    }
+
+    @Test
+    void validateZugferdReportsAPdfThatIsNotPdfA3() {
+        stub.respondJson(200, Fixtures.resource("validate-zugferd-pdfa-invalid.json"));
+
+        ValidationResult result = client().validateZugferd(FileUpload.ofPdf(PDF));
+
+        assertFalse(result.isValid());
+        assertFalse(result.getData().getPdfaValid());
+        assertTrue(result.getData().getSchematronValid());
+        ValidationFinding error = result.getErrors().get(0);
+        assertEquals("PDFA-6.3.2-2", error.getRule());
+        assertEquals(ValidationFinding.LAYER_PDFA, error.getLayer());
     }
 
     @Test
