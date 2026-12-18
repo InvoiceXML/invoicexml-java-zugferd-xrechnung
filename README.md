@@ -15,20 +15,20 @@ Maven:
 <dependency>
     <groupId>com.invoicexml</groupId>
     <artifactId>invoicexml-zugferd-xrechnung</artifactId>
-    <version>0.7.0</version>
+    <version>0.8.0</version>
 </dependency>
 ```
 
 Gradle (Kotlin DSL):
 
 ```kotlin
-implementation("com.invoicexml:invoicexml-zugferd-xrechnung:0.7.0")
+implementation("com.invoicexml:invoicexml-zugferd-xrechnung:0.8.0")
 ```
 
 Gradle (Groovy DSL):
 
 ```groovy
-implementation 'com.invoicexml:invoicexml-zugferd-xrechnung:0.7.0'
+implementation 'com.invoicexml:invoicexml-zugferd-xrechnung:0.8.0'
 ```
 
 ## Get an API key

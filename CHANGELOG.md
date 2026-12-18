@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0
+
+- `validateZugferd` reports the PDF/A-3 check of the PDF file itself: `ValidationData.getPdfaValid()` is `true`, `false`, or `null` when the file was not checked. A file that is not a valid PDF/A-3 makes the invoice invalid, and each broken PDF/A-3 rule is a finding with the layer `pdfa` (`ValidationFinding.LAYER_PDFA`) and a rule id like `PDFA-6.3.2-1`.
+
 ## 0.7.0
 
 - Add `paymentAccounts` to `PaymentDetails`: several payee bank accounts, the first is the main account. Each entry is the new `PaymentAccount` model with `paymentAccountIdentifier`, `paymentAccountName` and `bic`.
